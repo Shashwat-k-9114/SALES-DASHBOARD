@@ -1,0 +1,25 @@
+# Render blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push this repo to GitHub, then on the Render dashboard choose
+# "New +" -> "Blueprint" and pick the repo. Everything below is provisioned
+# automatically. Free plan: 512 MB RAM, sleeps after 15 min idle (~1 min to
+# wake the first request after that).
+
+services:
+  - type: web
+    name: revenue-intelligence
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"
+      # Set a value to enable POST /api/admin/refresh (left blank = disabled).
+      - key: ADMIN_TOKEN
+        sync: false

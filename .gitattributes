@@ -1,0 +1,7 @@
+# Keep line endings LF in the repo so the Docker build (Linux) is not broken by
+# CRLF that Git for Windows would otherwise introduce.
+* text=auto eol=lf
+*.png binary
+*.pkl binary
+*.csv text eol=lf
+Dockerfile text eol=lf

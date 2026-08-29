@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ledger — Revenue Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <aside class="rail">
+    <div class="rail-head">
+      <div class="wordmark">Ledger</div>
+      <div class="wordmark-sub">Revenue Intelligence</div>
+    </div>
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#overview"><span class="folio">A·01</span> Overview</a>
+      <a href="#forecast"><span class="folio">A·02</span> Forecast</a>
+      <a href="#customers"><span class="folio">B·01</span> Customers</a>
+      <a href="#products"><span class="folio">C·01</span> Products</a>
+      <a href="#markets"><span class="folio">D·01</span> Markets</a>
+      <a href="#rhythm"><span class="folio">E·01</span> Rhythm</a>
+      <a href="#signals"><span class="folio">F·01</span> Signals</a>
+    </nav>
+    <div class="rail-foot">
+      <div class="freshness">
+        <span class="dot" id="status-dot" aria-hidden="true"></span>
+        <span id="freshness-text">Connecting…</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="masthead">
+      <p class="eyebrow">One year of transactions, read for the quarter ahead</p>
+      <h1 class="headline">
+        <span id="hero-net" class="hero-figure">—</span>
+        <span class="hero-label">net revenue, Dec 2010 – Dec 2011</span>
+      </h1>
+      <p class="dek" id="hero-dek">
+        Gross takings less returns, across every identified and guest order.
+      </p>
+    </header>
+
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <!-- A·01 -->
+    <section class="sheet" id="overview" data-role="signal">
+      <div class="sheet-head">
+        <h2>The revenue bridge</h2>
+        <span class="ref">A·01</span>
+      </div>
+      <p class="sheet-dek">From what was earned to what is plausibly coming — one cash story.</p>
+      <div class="bridge-wrap">
+        <div id="chart-bridge" class="chart chart-bridge"></div>
+      </div>
+      <div class="tiles" id="kpi-tiles"></div>
+      <details class="quality">
+        <summary>How this dataset was cleaned</summary>
+        <div id="quality-body" class="quality-body"></div>
+      </details>
+    </section>
+
+    <!-- A·02 -->
+    <section class="sheet" id="forecast" data-role="proj">
+      <div class="sheet-head">
+        <h2>Revenue forecast</h2>
+        <span class="ref">A·02</span>
+      </div>
+      <p class="sheet-dek" id="forecast-dek">Backtested against its own history, with the error stated.</p>
+      <div id="chart-forecast" class="chart chart-forecast"></div>
+      <div class="forecast-meta">
+        <div class="method-card">
+          <span class="caption">Method chosen</span>
+          <strong id="forecast-method">—</strong>
+          <p id="forecast-reason" class="method-reason"></p>
+        </div>
+        <div class="backtest-card">
+          <span class="caption">One-step backtest (MAPE)</span>
+          <ul id="backtest-list" class="backtest-list"></ul>
+        </div>
+      </div>
+      <ul id="forecast-caveats" class="caveats"></ul>
+    </section>
+
+    <!-- B·01 -->
+    <section class="sheet" id="customers" data-role="signal">
+      <div class="sheet-head">
+        <h2>Customer segments</h2>
+        <span class="ref">B·01</span>
+      </div>
+      <p class="sheet-dek">Recency, frequency and spend — sorted by the revenue each group carries.</p>
+      <div class="risk-callout" id="risk-callout"></div>
+      <div class="split">
+        <div id="chart-segments" class="chart chart-hbars"></div>
+        <div class="table-scroll">
+          <table class="ledger-table" id="segments-table">
+            <thead>
+              <tr><th>Segment</th><th class="num">Customers</th><th class="num">Revenue</th><th class="num">Avg value</th><th>What to do</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- C·01 -->
+    <section class="sheet" id="products" data-role="ink">
+      <div class="sheet-head">
+        <h2>Products</h2>
+        <span class="ref">C·01</span>
+      </div>
+      <p class="sheet-dek" id="pareto-note">Where revenue concentrates, what is accelerating, and what comes back.</p>
+      <div class="col-3">
+        <div class="panel">
+          <span class="caption">Top by revenue</span>
+          <div id="chart-topproducts" class="chart chart-hbars"></div>
+        </div>
+        <div class="panel">
+          <span class="caption" id="trend-basis">Gaining momentum</span>
+          <table class="ledger-table compact" id="rising-table"><tbody></tbody></table>
+          <span class="caption caption-flag">Losing momentum</span>
+          <table class="ledger-table compact" id="falling-table"><tbody></tbody></table>
+        </div>
+        <div class="panel">
+          <span class="caption">Return value by SKU</span>
+          <table class="ledger-table compact" id="returns-table"><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- D·01 -->
+    <section class="sheet" id="markets" data-role="ink">
+      <div class="sheet-head">
+        <h2>Markets</h2>
+        <span class="ref">D·01</span>
+      </div>
+      <p class="sheet-dek" id="markets-dek">Domestic volume against a thin band of high-value export accounts.</p>
+      <div class="split">
+        <div id="chart-countries" class="chart chart-hbars"></div>
+        <div class="table-scroll">
+          <table class="ledger-table" id="countries-table">
+            <thead>
+              <tr><th>Country</th><th class="num">Revenue</th><th class="num">Orders</th><th class="num">Customers</th><th class="num">Avg order</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- E·01 -->
+    <section class="sheet" id="rhythm" data-role="ink">
+      <div class="sheet-head">
+        <h2>Trading rhythm</h2>
+        <span class="ref">E·01</span>
+      </div>
+      <p class="sheet-dek" id="rhythm-dek">When orders actually land — the shape of the operating week and day.</p>
+      <div class="split">
+        <div class="panel">
+          <span class="caption">Revenue by weekday</span>
+          <div id="chart-weekday" class="chart chart-columns"></div>
+        </div>
+        <div class="panel">
+          <span class="caption">Revenue by hour</span>
+          <div id="chart-hour" class="chart chart-columns"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F·01 -->
+    <section class="sheet" id="signals" data-role="signal">
+      <div class="sheet-head">
+        <h2>Signals</h2>
+        <span class="ref">F·01</span>
+      </div>
+      <p class="sheet-dek">The findings worth acting on this quarter, most urgent first.</p>
+      <ul id="insights-list" class="insights"></ul>
+    </section>
+
+    <footer class="colophon">
+      <span>Ledger · Revenue Intelligence</span>
+      <span id="colophon-meta"></span>
+    </footer>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

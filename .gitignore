@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.dist/
+.pytest_cache/
+*.log
+
+# generated at build/run time from data.csv
+*.clean.pkl
+*.clean.tmp
+data.parquet
+config.toml
+
+# legacy, unused by the API
+sales_forecast_model.pkl

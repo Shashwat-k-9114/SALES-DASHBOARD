@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.express as px
+import plotly.graph_objects as go
+from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
 st.set_page_config(page_title="Sales Analytics Dashboard", layout="wide", page_icon="📒")
 
@@ -154,6 +156,72 @@ fig2 = px.line(monthly_sales, x=monthly_sales.index, y=monthly_sales.values,
 fig2.update_traces(line_width=3, marker_size=8)
 fig2.update_layout(**PLOTLY_LAYOUT)
 st.plotly_chart(fig2, width="stretch")
+
+# ----------------------------------------------------------------
+# 5b. SALES FORECASTING
+# ----------------------------------------------------------------
+st.header("Sales Forecast")
+
+n_periods = len(monthly_sales)
+
+if n_periods < 6:
+    st.info("Need at least 6 months of data to generate a reliable forecast.")
+else:
+    forecast_months = st.slider("Months to forecast ahead", min_value=1, max_value=12, value=3)
+
+    # Use monthly sales as a clean time series indexed by period
+    ts = monthly_sales.copy()
+    ts.index = pd.PeriodIndex(ts.index, freq="M").to_timestamp()
+
+    # Seasonal component only makes sense with 2+ full years of data
+    use_seasonal = n_periods >= 24
+
+    try:
+        if use_seasonal:
+            model = ExponentialSmoothing(
+                ts, trend="add", seasonal="add", seasonal_periods=12
+            ).fit()
+        else:
+            model = ExponentialSmoothing(ts, trend="add", seasonal=None).fit()
+
+        forecast_values = model.forecast(forecast_months)
+        forecast_index = pd.date_range(
+            start=ts.index[-1] + pd.DateOffset(months=1), periods=forecast_months, freq="MS"
+        )
+
+        fig_fc = go.Figure()
+        fig_fc.add_trace(go.Scatter(
+            x=ts.index, y=ts.values, mode="lines+markers", name="Actual",
+            line=dict(color=LEDGER_COLORS[0], width=3),
+        ))
+        fig_fc.add_trace(go.Scatter(
+            x=forecast_index, y=forecast_values.values, mode="lines+markers", name="Forecast",
+            line=dict(color=LEDGER_COLORS[1], width=3, dash="dash"),
+        ))
+        fig_fc.update_layout(
+            **PLOTLY_LAYOUT, title=f"Actual vs Forecasted Sales (next {forecast_months} months)",
+            xaxis_title="Month", yaxis_title="Sales",
+        )
+        st.plotly_chart(fig_fc, width="stretch")
+
+        fc_col1, fc_col2 = st.columns(2)
+        fc_col1.metric(f"Forecasted total (next {forecast_months} mo.)", f"£{forecast_values.sum():,.0f}")
+        fc_col2.metric("Avg forecasted monthly sales", f"£{forecast_values.mean():,.0f}")
+
+        with st.expander("View forecast numbers"):
+            fc_table = pd.DataFrame({
+                "Month": forecast_index.strftime("%b %Y"),
+                "Forecasted Sales": forecast_values.values.round(2),
+            })
+            st.dataframe(fc_table, width="stretch")
+
+        st.caption(
+            "Forecast uses Holt-Winters Exponential Smoothing on total monthly sales. "
+            "It captures overall trend" + (" and yearly seasonality" if use_seasonal else "")
+            + ", but does not account for external factors like promotions, holidays, or market changes."
+        )
+    except Exception as e:
+        st.warning(f"Could not generate forecast: {e}")
 
 # ----------------------------------------------------------------
 # 6. TOP CUSTOMERS
